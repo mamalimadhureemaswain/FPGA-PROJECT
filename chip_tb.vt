@@ -1,0 +1,36 @@
+
+`timescale 1ns / 1ps
+
+module main_tb;
+
+
+reg SW1, SW2, SW3, SW4;
+
+wire LED1, LED2, LED3, LED4;
+wire LED1_en, LED2_en, LED3_en, LED4_en;
+wire clk_en;
+
+group6_smartlight uut (
+    .sw1(SW1), .sw2(SW2),
+    .sw3(SW3), .sw4(SW4),
+    .led1(LED1), .led2(LED2),
+    .led3(LED3), .led4(LED4),
+    .led1_en(LED1_en), .led2_en(LED2_en),
+    .led3_en(LED3_en), .led4_en(LED4_en)
+);
+initial begin
+    $dumpfile("simulation.vcd");
+    $dumpvars(0, main_tb);
+end
+
+integer i;
+
+initial begin
+    for (i = 0; i < 16; i = i + 1) begin
+        {SW1, SW2, SW3, SW4} = i;
+        #10;
+    end
+    $finish;
+end
+
+endmodule
